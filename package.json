@@ -1,0 +1,31 @@
+{
+  "name": "oreoviru-profile",
+  "version": "1.0.0",
+  "description": "Animated square-grid SVG cards for GitHub profile README",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs",
+    "check": "node profile/check.mjs",
+    "preview": "node profile/preview.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oreoviru/oreoviru.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/oreoviru/oreoviru/issues"
+  },
+  "homepage": "https://github.com/oreoviru/oreoviru#readme",
+  "private": true,
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "sharp": "0.35.6",
+    "simple-icons": "16.41.0",
+    "subset-font": "2.10.0"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "username": "oreoviru",
+  "shortName": "VIRAJ",
+  "fullName": "Viraj Salunkhe",
+  "role": "Full-stack developer exploring AI/ML, building projects that work",
+  "location": "Sonipat, Haryana, India",
+  "avatar": "avatar.jpg",
+  "avatarCrop": {
+    "x": 0.12,
+    "y": 0.01,
+    "size": 0.76,
+    "bgThreshold": 44,
+    "bgSeedMargin": 4
+  },
+  "about": [
+    {
+      "message": "build: animated square-grid GitHub profile cards in Node.js",
+      "date": "2026-12-24"
+    },
+    {
+      "message": "ship: ClaimSarthi & PuzzleCam — AI claims and gesture photobooth",
+      "date": "2026-11-25"
+    },
+    {
+      "message": "ship: AirPool AI & Campus-Recover with CLIP + FastAPI",
+      "date": "2026-10-25"
+    },
+    {
+      "message": "init: joined GitHub and kicked off vision projects with RetroLens",
+      "date": "2026-04-07"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "HTML5", "icon": "html5" },
+    { "name": "CSS", "icon": "css" },
+    { "name": "PyTorch", "icon": "pytorch" },
+    { "name": "OpenCV", "icon": "opencv" },
+    { "name": "MediaPipe", "icon": "mediapipe" },
+    { "name": "Three.js", "icon": "threedotjs" },
+    { "name": "Ollama", "icon": "ollama" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub", "icon": "github" }
+  ],
+  "projects": [
+    {
+      "name": "Campus-Recover",
+      "url": "https://github.com/oreoviru/Campus-Recover",
+      "description": "AI-powered lost & found platform with multi-modal matching and an interactive campus radar.",
+      "language": "TypeScript",
+      "tags": ["CLIP", "FastAPI", "React"]
+    },
+    {
+      "name": "airpool-ai",
+      "url": "https://github.com/oreoviru/airpool-ai",
+      "description": "Flight-aware passenger matching and rideshare cost-splitting platform for airport corridors.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "Routing", "Full-Stack"]
+    },
+    {
+      "name": "ClaimSarthi",
+      "url": "https://github.com/oreoviru/ClaimSarthi",
+      "description": "Guided micro-insurance claim assistant powered by FastAPI and the Google GenAI SDK.",
+      "language": "JavaScript",
+      "tags": ["FastAPI", "GenAI", "Python"]
+    },
+    {
+      "name": "PuzzleCam",
+      "url": "https://github.com/oreoviru/PuzzleCam",
+      "description": "Browser-based hand-gesture photobooth with zero backend or installation required.",
+      "language": "JavaScript",
+      "tags": ["Vision", "Browser", "Canvas"]
+    }
+  ],
+  "links": [
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "handle": "@oreo._.viru",
+      "url": "https://www.instagram.com/oreo._.viru/",
+      "icon": "instagram"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "@oreoviru",
+      "url": "https://github.com/oreoviru",
+      "icon": "github"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "in/viraj-salunkhe",
+      "url": "https://www.linkedin.com/in/viraj-salunkhe/",
+      "icon": "linkedin"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "handle": "oreoviru2008@gmail.com",
+      "url": "mailto:oreoviru2008@gmail.com",
+      "icon": "mail"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "portrait": ["#F9DED9", "#F6BCB3", "#F08A80", "#EA4C48", "#E1141A", "#9A0B10", "#4A0609"],
+      "languages": ["#E1141A", "#9A0B10", "#F08A80", "#B8473F", "#7A5E5A", "#F7C6BF"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "portrait": ["#4D1014", "#701319", "#9A1218", "#C9141A", "#E1141A", "#FF5A5E", "#FFB3B0"],
+      "languages": ["#FF5A5E", "#E1141A", "#9A1218", "#C97E78", "#A98F8B", "#5A0D12"]
+    }
+  }
+}
