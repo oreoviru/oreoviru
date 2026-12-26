@@ -41,7 +41,7 @@ jobs:
         run: |
           python3 -c '
           import glob, xml.etree.ElementTree as ET
-          svgs = sorted(glob.glob("assets/*.svg") + glob.glob("assets/sections/*.svg"))
+          svgs = sorted(glob.glob("assets/*.svg") + glob.glob("assets/sections/*.svg") + glob.glob("assets/pills/*.svg"))
           for p in svgs:
               ET.parse(p)
           print(f"Validated {len(svgs)} SVGs.")

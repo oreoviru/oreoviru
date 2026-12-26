@@ -794,14 +794,47 @@ def divider():
     return d.render()
 
 
+def pill_svg(w, h, label, badge=""):
+    """Standalone clickable pill button SVG for GitHub README (transparent corners match #0d1117)."""
+    fs = 13 if w >= 290 else 12
+    ls = 0.6 if w >= 290 else 0.9
+    text = f"{label}  {badge}" if badge else label
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+        f'role="img" aria-label="{label}">'
+        f'<title>{label}</title>'
+        f'<rect width="{w}" height="{h}" fill="#0d1117"/>'
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{(h - 2) / 2:.1f}" '
+        f'fill="#130d22" stroke="#9d7ff0" stroke-width="1.5"/>'
+        f'<text x="{w / 2:.1f}" y="{h / 2 + 4.4:.1f}" text-anchor="middle" '
+        f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" '
+        f'font-size="{fs}" letter-spacing="{ls}" fill="#e9defc">{text}</text>'
+        f'</svg>\n'
+    )
+
+
 def main():
     os.makedirs(os.path.join(ASSETS, "sections"), exist_ok=True)
+    os.makedirs(os.path.join(ASSETS, "pills"), exist_ok=True)
     files = {"hero.svg": hero(), "about.svg": about(), "github-stats.svg": stats_card(),
              "footer.svg": footer(), "divider.svg": divider()}
     for i, (key, title) in enumerate([("about", "About"), ("github-stats", "GitHub Stats &amp; Graphs"),
                                       ("neural-commits", "Neural Commits"), ("ai-toolkit", "AI Agents &amp; Tools"),
                                       ("connect", "Connect")]):
         files[f"sections/{key}.svg"] = header(key, title, 60 + i)
+    for key, label, badge in [
+        ("retrolens", "RETROLENS", "↗"),
+        ("portfolio", "PORTFOLIO", "↗"),
+        ("puzzlecam", "PUZZLECAM", "↗"),
+        ("repos", "ALL REPOS", "↗"),
+    ]:
+        files[f"pills/{key}.svg"] = pill_svg(230, 44, label, badge)
+    for key, label in [
+        ("instagram", "INSTAGRAM · @oreo._.viru"),
+        ("linkedin", "LINKEDIN · in/viraj-salunkhe"),
+        ("email", "EMAIL · oreoviru2008@gmail.com"),
+    ]:
+        files[f"pills/{key}.svg"] = pill_svg(310, 48, label)
     for fn, data in files.items():
         with open(os.path.join(ASSETS, fn), "w") as f:
             f.write(data)
