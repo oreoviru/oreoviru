@@ -380,7 +380,8 @@ def hero():
 
 def about():
     W, H = 1000, 540
-    d = Doc(W, H, "About: Viraj Salunkhe, Full-Stack Developer exploring AI/ML, @oreoviru. Projects: " + "; ".join(r["name"] for r in my_repos()))
+    repos = [r for r in my_repos() if r["name"] in FEATURED]
+    d = Doc(W, H, "About: Viraj Salunkhe, Full-Stack Developer exploring AI/ML, @oreoviru. Projects: " + "; ".join(r["name"] for r in repos))
     dreamy(d, 31, [(250, 290, 300, 260, 0, 0), (760, 220, 380, 220, 1, 10), (520, 500, 420, 110, 2, -6)], 10, 14)
     cx, top = 250, 0
     card_x, card_y, cw, chh = 110, 100, 280, 380
@@ -441,11 +442,12 @@ def about():
           f'fill="{LILAC}">MY PROJECTS · GITHUB.COM/{gh["login"].upper()}</text>')
     d.add(f'<text class="rise" style="animation-delay:.2s" x="{x0}" y="114" font-family="{SERIF}" font-style="italic" '
           f'font-size="34" fill="{WHITE}" filter="url(#txtglow)">From idea to production.</text>')
-    repos = my_repos()[:4]
+    repos = [r for r in my_repos() if r["name"] in FEATURED]
     compact = len(repos) >= 4
-    ch = 156 if len(repos) <= 2 else (112 if len(repos) == 3 else 92)
-    gap = 20 if len(repos) <= 3 else 8
-    y = 150 if not compact else 132
+    three = len(repos) == 3
+    ch = 156 if len(repos) <= 2 else (118 if three else 92)
+    gap = 20 if len(repos) <= 2 else (14 if three else 8)
+    y = 144 if three else (150 if not compact else 132)
     for i, rp in enumerate(repos):
         icon, iw, fallback_desc = REPO_META.get(rp["name"], ("laptop", 54, ""))
         desc = fallback_desc if fallback_desc else html.escape(rp["description"] or "")
@@ -466,6 +468,13 @@ def about():
             if line1:
                 body += f'<text x="{tx}" y="{y + 49}" font-family="{SANS}" font-size="12.5" fill="{MUTED}">{line1}</text>'
             my = y + ch - 16
+        elif three:
+            body = (f'<text x="{tx}" y="{y + 30}" font-family="{MONO}" font-size="17" font-weight="700" fill="{WHITE}" '
+                    f'filter="url(#softglow)">{rname}</text>')
+            lines = wrap(desc, 48)[:2] if desc else []
+            for j, l in enumerate(lines):
+                body += f'<text x="{tx}" y="{y + 54 + j * 19}" font-family="{SANS}" font-size="13.5" fill="{MUTED}">{l}</text>'
+            my = y + ch - 18
         else:
             body = (f'<text x="{tx}" y="{y + 40}" font-family="{MONO}" font-size="17" font-weight="700" fill="{WHITE}" '
                     f'filter="url(#softglow)">{rname}</text>')
@@ -533,12 +542,11 @@ GH = _load_gh()   # refreshed daily by .github/scripts/github_stats.py
 
 # icon + concise one-liner for featured repos
 REPO_META = {
-    "Campus-Recover": ("globe", 58, "AI Lost &amp; Found with CLIP &amp; GIS campus radar."),
-    "airpool-ai": ("constellation", 62, "Flight-aware rideshare &amp; cost-splitting app."),
-    "ClaimSarthi": ("robot", 54, "Insurance claim assistant · FastAPI &amp; GenAI."),
-    "PuzzleCam": ("laptop", 58, "Hand-gesture photobooth · zero backend needed."),
+    "Retrolens": ("burst", 60, "Real-time hand-gesture camera filter portal built with Python, OpenCV &amp; MediaPipe."),
+    "portfolio": ("globe", 58, "Editorial portfolio site with layered depth, scrolling marquees &amp; interactive skill cards."),
+    "PuzzleCam": ("laptop", 60, "Browser-based hand-gesture photobooth with zero backend or installation required."),
 }
-FEATURED = ["Campus-Recover", "airpool-ai", "ClaimSarthi", "PuzzleCam"]
+FEATURED = ["Retrolens", "portfolio", "PuzzleCam"]
 
 # chart colours: validated with the dataviz palette checker against the card surface #160f28
 # (lightness band, chroma, CVD and normal-vision separation across all pairs, 3:1 contrast)
