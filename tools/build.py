@@ -543,7 +543,7 @@ GH = _load_gh()   # refreshed daily by .github/scripts/github_stats.py
 # icon + concise one-liner for featured repos
 REPO_META = {
     "Retrolens": ("burst", 60, "Real-time hand-gesture camera filter portal built with Python, OpenCV &amp; MediaPipe."),
-    "portfolio": ("globe", 58, "Editorial portfolio site with layered depth, scrolling marquees &amp; interactive skill cards."),
+    "portfolio": ("globe", 58, "Editorial portfolio with layered depth, marquees &amp; interactive skill cards."),
     "PuzzleCam": ("laptop", 60, "Browser-based hand-gesture photobooth with zero backend or installation required."),
 }
 FEATURED = ["Retrolens", "portfolio", "PuzzleCam"]
