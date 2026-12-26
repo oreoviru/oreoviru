@@ -51,16 +51,26 @@ def scope(raw, p):
 def main():
     order = ["hero.svg", "sections/about.svg", "about.svg", "divider.svg", "sections/github-stats.svg",
              "github-stats.svg", "divider.svg", "sections/neural-commits.svg", "neural-commits.svg", "divider.svg",
-             "sections/ai-toolkit.svg", "toolkit.svg", "sections/connect.svg", "@instagram", "footer.svg"]
+             "sections/ai-toolkit.svg", "toolkit.svg", "sections/connect.svg", "@connect", "footer.svg"]
     body, y = [], 0.0
     for i, n in enumerate(order):
-        if n == "@instagram":
+        if n == "@connect":
             h = 90
-            body.append(
-                f'<g transform="translate(0 {y:.1f})"><rect x="340" y="22" width="320" height="46" rx="23" fill="#130d22" '
-                f'stroke="#9d7ff0" stroke-width="1.5"/><text x="500" y="51" text-anchor="middle" '
-                f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" letter-spacing="1" '
-                f'fill="#e9defc">INSTAGRAM  ·  @oreo._.viru</text></g>')
+            pills = [
+                (36, 298, "https://www.instagram.com/oreo._.viru/", "INSTAGRAM · @oreo._.viru"),
+                (351, 298, "https://www.linkedin.com/in/viraj-salunkhe/", "LINKEDIN · in/viraj-salunkhe"),
+                (666, 298, "mailto:oreoviru2008@gmail.com", "EMAIL · oreoviru2008@gmail.com"),
+            ]
+            items = "".join(
+                f'<a href="{href}" target="_blank" rel="noopener noreferrer">'
+                f'<rect x="{px}" y="22" width="{pw}" height="46" rx="23" fill="#130d22" '
+                f'stroke="#9d7ff0" stroke-width="1.5"/>'
+                f'<text x="{px + pw / 2:.1f}" y="49.5" text-anchor="middle" '
+                f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" letter-spacing="0.4" '
+                f'fill="#e9defc">{label}</text></a>'
+                for px, pw, href, label in pills
+            )
+            body.append(f'<g transform="translate(0 {y:.1f})">{items}</g>')
         else:
             raw = load(n)
             w, h0 = size(raw)
@@ -70,7 +80,7 @@ def main():
     H = y - GAP
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H:.0f}" '
            f'width="{W}" height="{H:.0f}" role="img" aria-label="Viraj Salunkhe (@oreoviru), Full-Stack Developer exploring AI/ML, Rishihood University. '
-           f'About, GitHub stats and graphs, neural commits, AI agents and tools, connect on Instagram @oreo._.viru.">'
+           f'About, GitHub stats and graphs, neural commits, AI agents and tools, connect on Instagram @oreo._.viru, LinkedIn in/viraj-salunkhe, Email oreoviru2008@gmail.com.">'
            f'<title>Viraj Salunkhe · @oreoviru</title>'
            f'<rect width="{W}" height="{H:.0f}" fill="{BG}"/>{"".join(body)}</svg>\n')
     open(os.path.join(A, "profile.svg"), "w").write(svg)
