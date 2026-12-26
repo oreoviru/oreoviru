@@ -1,0 +1,60 @@
+name: Update Profile
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # Daily at 03:17 UTC (08:47 AM IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch GitHub profile data
+        env:
+          GITHUB_LOGIN: oreoviru
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: python3 tools/github_stats.py
+
+      - name: Rebuild SVGs
+        run: |
+          python3 tools/neural_commits.py
+          python3 tools/build.py
+          python3 tools/combine.py
+
+      - name: Validate generated SVGs
+        run: |
+          python3 -c '
+          import glob, xml.etree.ElementTree as ET
+          svgs = sorted(glob.glob("assets/*.svg") + glob.glob("assets/sections/*.svg"))
+          for p in svgs:
+              ET.parse(p)
+          print(f"Validated {len(svgs)} SVGs.")
+          '
+
+      - name: Commit and push updates
+        run: |
+          if git status --porcelain tools/github_data.json assets | grep -q .; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add tools/github_data.json assets
+            git commit -m "chore: refresh profile stats"
+            git push
+          else
+            echo "No changes to commit."
+          fi
