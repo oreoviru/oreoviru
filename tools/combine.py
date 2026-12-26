@@ -57,18 +57,17 @@ def main():
         if n == "@connect":
             h = 90
             pills = [
-                (36, 298, "https://www.instagram.com/oreo._.viru/", "INSTAGRAM · @oreo._.viru"),
-                (351, 298, "https://www.linkedin.com/in/viraj-salunkhe/", "LINKEDIN · in/viraj-salunkhe"),
-                (666, 298, "mailto:oreoviru2008@gmail.com", "EMAIL · oreoviru2008@gmail.com"),
+                (36, 298, "INSTAGRAM · @oreo._.viru"),
+                (351, 298, "LINKEDIN · in/viraj-salunkhe"),
+                (666, 298, "EMAIL · oreoviru2008@gmail.com"),
             ]
             items = "".join(
-                f'<a href="{href}" target="_blank" rel="noopener noreferrer">'
                 f'<rect x="{px}" y="22" width="{pw}" height="46" rx="23" fill="#130d22" '
                 f'stroke="#9d7ff0" stroke-width="1.5"/>'
                 f'<text x="{px + pw / 2:.1f}" y="49.5" text-anchor="middle" '
                 f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" letter-spacing="0.4" '
-                f'fill="#e9defc">{label}</text></a>'
-                for px, pw, href, label in pills
+                f'fill="#e9defc">{label}</text>'
+                for px, pw, label in pills
             )
             body.append(f'<g transform="translate(0 {y:.1f})">{items}</g>')
         else:
